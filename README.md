@@ -38,4 +38,4 @@ Le site est hébergé avec GitHub Pages.
 
 ## Auteur
 
-Mihaja Christian
+ANDRIMIRARISOA Mihaja Christian

@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Portfolio de Mihaja Christian, développeur Web spécialisé en Backend, intégration d'API et intelligence artificielle.">
+    <meta name="author" content="Mihaja Christian">
+    <meta name="keywords" content="Développeur Web, Backend, Express.js, PHP, Vue.js, PostgreSQL, Intelligence Artificielle, Hackathon">
+    <meta name="theme-color" content="#ffffff">
+
+    <title>Mihaja Christian | Développeur Web</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Anti-flash : applique le thème avant le rendu -->
+    <script>
+        (function () {
+            const stored = localStorage.getItem("theme");
+            const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+            if (stored === "dark" || (!stored && prefersDark)) {
+                document.documentElement.classList.add("dark");
+            }
+        })();
+    </script>
+</head>
+
+<body>
+
+    <!-- Curseur custom (micro-interaction) -->
+    <div class="cursor-dot" id="cursor-dot"></div>
+    <div class="cursor-ring" id="cursor-ring"></div>
+
+    <!-- Barre de progression scroll -->
+    <div class="scroll-progress" id="scroll-progress"></div>
+
+    <!-- =====================================
+         NAVIGATION
+    ====================================== -->
+
+    <header class="header">
+
+        <nav class="navbar container">
+
+            <a href="#home" class="logo">
+                MC<span>.</span>
+            </a>
+
+            <div class="nav-actions">
+                <button
+                    class="theme-toggle"
+                    id="theme-toggle"
+                    aria-label="Basculer le thème"
+                    aria-pressed="false"
+                    title="Changer de thème">
+                    <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+                    </svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+
+                <button
+                    class="menu-toggle"
+                    id="menu-toggle"
+                    aria-label="Ouvrir le menu"
+                    aria-expanded="false"
+                    aria-controls="nav-links">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+
+            <ul class="nav-links" id="nav-links">
+
+                <li><a href="#home" class="nav-link active">Accueil</a></li>
+                <li><a href="#about" class="nav-link">À propos</a></li>
+                <li><a href="#skills" class="nav-link">Compétences</a></li>
+                <li><a href="#projects" class="nav-link">Projets</a></li>
+                <li><a href="#hackathons" class="nav-link">Hackathons & IA</a></li>
+                <li><a href="#experience" class="nav-link">Expérience</a></li>
+                <li><a href="#education" class="nav-link">Formation</a></li>
+                <li>
+                    <a href="#contact" class="nav-link contact-link">
+                        Me contacter ↗
+                    </a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+
+    <main>
+
+        <!-- =====================================
+             HERO
+        ====================================== -->
+
+        <section class="hero" id="home">
+
+            <div class="container hero-grid">
+
+                <div class="hero-content">
+
+                    <div class="availability">
+                        <span class="status-dot"></span>
+                        Disponible pour des opportunités
+                    </div>
+
+                    <p class="eyebrow">
+                        BONJOUR, JE SUIS
+                    </p>
+
+                    <h1>
+                        Mihaja
+                        <span>Christian.</span>
+                    </h1>
+
+                    <!-- ✨ Effet anime.js : texte animé lettre par lettre -->
+                    <h2 class="ml11 hero-subtitle-animated" aria-label="Développeur Web & étudiant en informatique">
+                        <span class="text-wrapper">
+                            <span class="line line1"></span>
+                            <span class="letters">Développeur Web &amp; étudiant en informatique.</span>
+                        </span>
+                    </h2>
+
+                    <p class="hero-description">
+                        Je conçois des applications web et des solutions
+                        numériques. Passionné par le développement,
+                        l'intelligence artificielle et la résolution
+                        de problèmes, j'aime apprendre et transformer
+                        des idées en projets concrets.
+                    </p>
+
+                    <div class="hero-actions">
+
+                        <a href="#projects" class="btn btn-primary magnetic">
+                            Découvrir mes projets ↗
+                        </a>
+
+                        <a href="#contact" class="btn btn-outline magnetic">
+                            Me contacter
+                        </a>
+
+                    </div>
+
+                    <div class="social-links">
+
+                        <a href="https://github.com/andrimirarisoamihaja-beep/"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            GitHub ↗
+                        </a>
+
+                        <a href="https://www.linkedin.com/in/andrimirarisoa-mihaja-christian/"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            LinkedIn ↗
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PROFILE CARD (avec tilt 3D) -->
+
+                <div class="hero-visual">
+
+                    <div class="profile-card tilt" id="profile-card">
+
+                        <div class="profile-image">
+
+                            <img
+                                src="assets/images/profile.jpg"
+                                alt="Portrait de Mihaja Christian"
+                            >
+
+                            <div class="profile-placeholder">
+                                MC
+                            </div>
+
+                        </div>
+
+                        <div class="profile-info">
+
+                            <p class="profile-label">
+                                MON UNIVERS
+                            </p>
+
+                            <h3>
+                                Code. Create. Improve.
+                            </h3>
+
+                            <p>
+                                Construire des solutions utiles
+                                grâce à la technologie.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="floating-tag tag-one">
+                        HTML / CSS / JS
+                    </div>
+
+                    <div class="floating-tag tag-two">
+                        JavaScript
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Marquee technologique (micro-interaction) -->
+            <div class="tech-marquee" aria-hidden="true">
+                <div class="tech-marquee-track">
+                    <span>Express.js</span><span>•</span>
+                    <span>PHP</span><span>•</span>
+                    <span>Vue.js</span><span>•</span>
+                    <span>PostgreSQL</span><span>•</span>
+                    <span>Python</span><span>•</span>
+                    <span>Grok API</span><span>•</span>
+                    <span>Docker</span><span>•</span>
+                    <span>C++</span><span>•</span>
+                    <span>Qt</span><span>•</span>
+                    <span>KoboToolbox</span><span>•</span>
+                    <span>Express.js</span><span>•</span>
+                    <span>PHP</span><span>•</span>
+                    <span>Vue.js</span><span>•</span>
+                    <span>PostgreSQL</span><span>•</span>
+                    <span>Python</span><span>•</span>
+                    <span>Grok API</span><span>•</span>
+                    <span>Docker</span><span>•</span>
+                    <span>C++</span><span>•</span>
+                    <span>Qt</span><span>•</span>
+                    <span>KoboToolbox</span><span>•</span>
+                </div>
+            </div>
+
+            <div class="scroll-indicator">
+                <span></span>
+                Faites défiler pour découvrir
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             ABOUT
+        ====================================== -->
+
+        <section class="section about-section" id="about">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <p class="eyebrow">01 / À PROPOS</p>
+
+                    <h2>
+                        Apprendre, construire et
+                        <span>innover.</span>
+                    </h2>
+
+                    <p>
+                        Quelques mots sur mon parcours
+                        et ma vision du développement informatique.
+                    </p>
+
+                </div>
+
+
+                <div class="about-grid">
+
+                    <div class="about-text">
+
+                        <p>
+                            Je suis Mihaja Christian, titulaire d'une
+                            <strong>Licence professionnelle en Informatique</strong>
+                            à l'École Nationale d'Informatique (ENI),
+                            parcours <strong>Ingénierie Logicielle et Base de Données</strong>.
+                        </p>
+
+                        <p>
+                            Je m'intéresse particulièrement au
+                            développement d'applications web,
+                            à la conception de systèmes Backend
+                            et à la gestion des bases de données.
+                        </p>
+
+                        <p>
+                            Mes expériences dans les projets académiques
+                            et les compétitions de programmation m'ont
+                            permis de travailler sur des solutions
+                            intégrant des API d'intelligence artificielle
+                            et des services de prédiction.
+                        </p>
+
+                        <p>
+                            Mon objectif est de progresser dans
+                            l'ingénierie logicielle et de concevoir
+                            des applications fiables, utiles et
+                            capables de répondre à des problèmes réels.
+                        </p>
+
+                        <a href="#contact" class="text-link">
+                            Discutons de vos projets ↗
+                        </a>
+
+                    </div>
+
+
+                    <div class="about-details">
+
+                        <div class="detail-card">
+
+                            <div class="detail-number">L3</div>
+
+                            <div>
+                                <h3>Licence professionnelle</h3>
+                                <p>Ingénierie Logicielle et Base de Données</p>
+                            </div>
+
+                        </div>
+
+                        <div class="detail-card">
+
+                            <div class="detail-number">API</div>
+
+                            <div>
+                                <h3>Intégration de services</h3>
+                                <p>Backend et intelligence artificielle</p>
+                            </div>
+
+                        </div>
+
+                        <div class="detail-card">
+
+                            <div class="detail-number">IA</div>
+
+                            <div>
+                                <h3>Innovation technologique</h3>
+                                <p>Hackathons et projets intelligents</p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             SKILLS
+        ====================================== -->
+
+        <section class="section skills-section" id="skills">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <p class="eyebrow">02 / COMPÉTENCES TECHNIQUES</p>
+
+                    <h2>
+                        Technologies que
+                        <span>j'utilise.</span>
+                    </h2>
+
+                    <p>
+                        Les outils et technologies rencontrés
+                        dans mes projets de développement.
+                    </p>
+
+                </div>
+
+
+                <div class="skills-grid">
+
+                    <article class="skill-card">
+
+                        <div class="skill-icon">01 / FRONTEND</div>
+
+                        <h3>Frontend Development</h3>
+
+                        <p>
+                            Création d'interfaces web modernes
+                            et responsive.
+                        </p>
+
+                        <div class="tags">
+                            <span>HTML5</span>
+                            <span>CSS3</span>
+                            <span>JavaScript</span>
+                            <span>Vue.js</span>
+                            <span>Tailwind CSS</span>
+                        </div>
+
+                    </article>
+
+
+                    <article class="skill-card">
+
+                        <div class="skill-icon">02 / BACKEND</div>
+
+                        <h3>Backend Development</h3>
+
+                        <p>
+                            Développement de la logique métier,
+                            des API et des services applicatifs.
+                        </p>
+
+                        <div class="tags">
+                            <span>PHP</span>
+                            <span>Express.js</span>
+                            <span>Node.js</span>
+                            <span>API REST</span>
+                        </div>
+
+                    </article>
+
+
+                    <article class="skill-card">
+
+                        <div class="skill-icon">03 / DATABASE</div>
+
+                        <h3>Database Management</h3>
+
+                        <p>
+                            Conception, organisation et manipulation
+                            des données.
+                        </p>
+
+                        <div class="tags">
+                            <span>MySQL</span>
+                            <span>PostgreSQL</span>
+                            <span>MERISE</span>
+                        </div>
+
+                    </article>
+
+
+                    <article class="skill-card">
+
+                        <div class="skill-icon">04 / PROGRAMMING</div>
+
+                        <h3>Programming Languages</h3>
+
+                        <p>
+                            Programmation et développement
+                            d'applications.
+                        </p>
+
+                        <div class="tags">
+                            <span>Python</span>
+                            <span>C</span>
+                            <span>C++</span>
+                            <span>C#</span>
+                            <span>JavaScript</span>
+                        </div>
+
+                    </article>
+
+
+                    <article class="skill-card">
+
+                        <div class="skill-icon">05 / ARTIFICIAL INTELLIGENCE</div>
+
+                        <h3>AI Integration</h3>
+
+                        <p>
+                            Intégration de services d'intelligence
+                            artificielle dans des applications.
+                        </p>
+
+                        <div class="tags">
+                            <span>Grok API</span>
+                            <span>AI Chatbot</span>
+                            <span>API Integration</span>
+                            <span>Prediction API</span>
+                        </div>
+
+                    </article>
+
+
+                    <article class="skill-card">
+
+                        <div class="skill-icon">06 / TOOLS</div>
+
+                        <h3>Development Tools</h3>
+
+                        <p>
+                            Outils de développement et gestion
+                            des environnements.
+                        </p>
+
+                        <div class="tags">
+                            <span>Git</span>
+                            <span>GitHub</span>
+                            <span>VS Code</span>
+                            <span>Docker</span>
+                            <span>Qt</span>
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             PROJECTS
+        ====================================== -->
+
+        <section class="section projects-section" id="projects">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <p class="eyebrow">03 / PORTFOLIO TECHNIQUE</p>
+
+                    <h2>
+                        Ce que je <span>construis.</span>
+                    </h2>
+
+                    <p>
+                        Des problèmes réels, des solutions concrètes
+                        et des expériences de développement.
+                    </p>
+
+                </div>
+
+
+                <!-- PROJETS PRINCIPAUX -->
+
+                <div class="featured-projects">
+
+                    <article class="featured-project">
+
+                        <div class="featured-project-number">01</div>
+
+                        <div class="featured-project-content">
+
+                            <span class="project-category">
+                                PROJET DE FIN D'ÉTUDES · ARATO
+                            </span>
+
+                            <h3>
+                                Plateforme de dématérialisation des marchés publics
+                            </h3>
+
+                            <p>
+                                Conception et développement d'une plateforme web permettant 
+                                le suivi et la dématérialisation complète des processus 
+                                de passation de marchés publics. Projet soutenu comme 
+                                mémoire de fin d'études à l'ENI.
+                            </p>
+
+                            <div class="tags">
+                                <span>Développement Web</span>
+                                <span>Dématérialisation</span>
+                                <span>Gestion de processus</span>
+                            </div>
+
+                            <span class="project-role">
+                                Contribution : conception et développement de la plateforme
+                            </span>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="featured-project">
+
+                        <div class="featured-project-number">02</div>
+
+                        <div class="featured-project-content">
+
+                            <span class="project-category">
+                                EXPÉRIENCE PROFESSIONNELLE · PAAEP / JIRAMA
+                            </span>
+
+                            <h3>
+                                Gestion de l'état parcellaire
+                            </h3>
+
+                            <p>
+                                Conception et développement d'une application web
+                                destinée à organiser et gérer les données relatives
+                                aux états parcellaires dans le cadre du projet PAAEP.
+                            </p>
+
+                            <div class="tags">
+                                <span>Développement Web</span>
+                                <span>Base de données</span>
+                                <span>Gestion de données</span>
+                            </div>
+
+                            <span class="project-role">
+                                Contribution : développement et organisation des données
+                            </span>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="featured-project">
+
+                        <div class="featured-project-number">03</div>
+
+                        <div class="featured-project-content">
+
+                            <span class="project-category">
+                                EXPÉRIENCE PROFESSIONNELLE · PAAEP / JIRAMA
+                            </span>
+
+                            <h3>
+                                Gestion des plaintes avec KoboToolbox
+                            </h3>
+
+                            <p>
+                                Mise en place d'un outil de collecte et de gestion
+                                des plaintes afin de faciliter la centralisation
+                                et le suivi des informations.
+                            </p>
+
+                            <div class="tags">
+                                <span>KoboToolbox</span>
+                                <span>Collecte de données</span>
+                                <span>Gestion de plaintes</span>
+                            </div>
+
+                            <span class="project-role">
+                                Contribution : développement et configuration de l'outil
+                            </span>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+
+                <!-- PROJETS ACADÉMIQUES -->
+
+                <div class="projects-subheading">
+
+                    <h3>Projets académiques et personnels</h3>
+
+                </div>
+
+
+                <div class="projects-grid">
+
+
+                    <article class="project-card">
+
+                        <div class="project-preview preview-one">
+
+                            <span class="preview-label">
+                                04 / WEB APPLICATION
+                            </span>
+
+                            <div class="preview-symbol">STOCK</div>
+
+                        </div>
+
+                        <div class="project-content">
+
+                            <p class="project-category">
+                                GESTION D'ENTREPRISE
+                            </p>
+
+                            <h3>Gestion de stock</h3>
+
+                            <p>
+                                Application web pour la gestion des articles,
+                                des quantités et des opérations de stock.
+                            </p>
+
+                            <div class="tags">
+                                <span>Vue.js</span>
+                                <span>PHP</span>
+                                <span>MySQL</span>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="project-card">
+
+                        <div class="project-preview preview-two">
+
+                            <span class="preview-label">
+                                05 / DESKTOP APPLICATION
+                            </span>
+
+                            <div class="preview-symbol">HOTEL</div>
+
+                        </div>
+
+                        <div class="project-content">
+
+                            <p class="project-category">
+                                GESTION HÔTELIÈRE
+                            </p>
+
+                            <h3>Application de gestion hôtelière</h3>
+
+                            <p>
+                                Application desktop développée pour gérer
+                                les opérations d'un établissement hôtelier.
+                            </p>
+
+                            <div class="tags">
+                                <span>Qt</span>
+                                <span>C++</span>
+                                <span>MySQL</span>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="project-card">
+
+                        <div class="project-preview preview-three">
+
+                            <span class="preview-label">
+                                06 / MANAGEMENT SYSTEM
+                            </span>
+
+                            <div class="preview-symbol">CEPE</div>
+
+                        </div>
+
+                        <div class="project-content">
+
+                            <p class="project-category">
+                                GESTION SCOLAIRE
+                            </p>
+
+                            <h3>Gestion des examens CEPE</h3>
+
+                            <p>
+                                Système informatique de gestion des informations
+                                liées aux candidats et aux examens.
+                            </p>
+
+                            <div class="tags">
+                                <span>PHP</span>
+                                <span>MySQL</span>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+
+                <div class="projects-more">
+
+                    <p>
+                        D'autres réalisations seront ajoutées progressivement.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             HACKATHONS & AI ENGINEERING
+        ====================================== -->
+
+        <section class="section hackathons-section" id="hackathons">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <p class="eyebrow">04 / INNOVATION & IA</p>
+
+                    <h2>
+                        Building with <span>Intelligence.</span>
+                    </h2>
+
+                    <p>
+                        Des expériences de programmation collaborative
+                        autour de l'intelligence artificielle et
+                        de solutions technologiques innovantes.
+                    </p>
+
+                </div>
+
+
+                <!-- INTRODUCTION -->
+
+                <div class="hackathons-intro">
+
+                    <div>
+
+                        <span class="intro-label">MON APPROCHE</span>
+
+                        <h3>
+                            Transformer l'IA en
+                            <span>solutions concrètes.</span>
+                        </h3>
+
+                    </div>
+
+                    <p>
+                        À travers différentes compétitions de programmation,
+                        j'ai eu l'occasion de travailler sur l'intégration
+                        de services d'intelligence artificielle dans des
+                        applications web, avec une attention particulière
+                        portée à l'architecture Backend et aux API.
+                    </p>
+
+                </div>
+
+
+                <!-- HACKATHON 01 -->
+
+                <article class="hackathon-card">
+
+                    <div class="hackathon-index">
+
+                        <span>01</span>
+                        <span>HACKATHON</span>
+
+                    </div>
+
+
+                    <div class="hackathon-main">
+
+                        <div class="hackathon-header">
+
+                            <div>
+
+                                <p class="hackathon-event">
+                                    YOUTH COMPUTING · PREMIÈRE ÉDITION
+                                </p>
+
+                                <h3>Fianara Smart City</h3>
+
+                                <p class="hackathon-subtitle">
+                                    Intelligent Traffic Prediction
+                                </p>
+
+                            </div>
+
+                            <div class="hackathon-icon">AI</div>
+
+                        </div>
+
+
+                        <p class="hackathon-description">
+                            Participation au développement d'une solution
+                            Smart City visant à prédire les embouteillages
+                            sur les principaux axes routiers de Fianarantsoa.
+                        </p>
+
+
+                        <div class="hackathon-feature">
+
+                            <span class="feature-label">
+                                SOLUTION DÉVELOPPÉE
+                            </span>
+
+                            <p>
+                                Intégration d'un service de prédiction
+                                développé en Python dans une architecture
+                                Backend basée sur Express.js.
+                            </p>
+
+                        </div>
+
+
+                        <div class="hackathon-contribution">
+
+                            <h4>Mon rôle : Backend Developer</h4>
+
+                            <ul>
+
+                                <li>
+                                    Développement du Backend avec Express.js.
+                                </li>
+
+                                <li>
+                                    Intégration de l'API de prédiction Python.
+                                </li>
+
+                                <li>
+                                    Communication entre le Backend
+                                    et le système de prédiction.
+                                </li>
+
+                            </ul>
+
+                        </div>
+
+
+                        <div class="hackathon-stack">
+
+                            <span>Express.js</span>
+                            <span>Python</span>
+                            <span>API Integration</span>
+                            <span>Machine Learning</span>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- HACKATHON 02 -->
+
+                <article class="hackathon-card">
+
+                    <div class="hackathon-index">
+
+                        <span>02</span>
+                        <span>HACKATHON</span>
+
+                    </div>
+
+
+                    <div class="hackathon-main">
+
+                        <div class="hackathon-header">
+
+                            <div>
+
+                                <p class="hackathon-event">
+                                    ENI MEGAEVENT · DEVHUNT
+                                </p>
+
+                                <h3>AI-Powered Platform</h3>
+
+                                <p class="hackathon-subtitle">
+                                    Intelligent Chatbot &
+                                    Personalized Roadmaps
+                                </p>
+
+                            </div>
+
+                            <div class="hackathon-icon">Grok</div>
+
+                        </div>
+
+
+                        <p class="hackathon-description">
+                            Développement d'une plateforme intégrant
+                            l'intelligence artificielle de Grok afin
+                            de proposer des fonctionnalités intelligentes
+                            et personnalisées aux utilisateurs.
+                        </p>
+
+
+                        <div class="hackathon-feature">
+
+                            <span class="feature-label">
+                                FONCTIONNALITÉS IA
+                            </span>
+
+
+                            <div class="ai-features">
+
+                                <div class="ai-feature">
+
+                                    <span class="ai-feature-icon">01</span>
+
+                                    <div>
+
+                                        <h4>AI Chatbot</h4>
+
+                                        <p>
+                                            Assistant conversationnel
+                                            utilisant l'API de Grok.
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="ai-feature">
+
+                                    <span class="ai-feature-icon">02</span>
+
+                                    <div>
+
+                                        <h4>Personalized Roadmap</h4>
+
+                                        <p>
+                                            Génération de parcours
+                                            personnalisés adaptés
+                                            à chaque utilisateur.
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="hackathon-contribution">
+
+                            <h4>Mon rôle : Backend Developer</h4>
+
+                            <ul>
+
+                                <li>
+                                    Développement Backend avec Express.js.
+                                </li>
+
+                                <li>
+                                    Intégration de l'API d'intelligence
+                                    artificielle de Grok.
+                                </li>
+
+                                <li>
+                                    Gestion et stockage des données
+                                    avec PostgreSQL.
+                                </li>
+
+                            </ul>
+
+                        </div>
+
+
+                        <div class="hackathon-stack">
+
+                            <span>Express.js</span>
+                            <span>PostgreSQL</span>
+                            <span>Grok API</span>
+                            <span>AI Integration</span>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- CONCLUSION -->
+
+                <div class="hackathons-footer">
+
+                    <p>
+                        <span>Backend Engineering</span>
+                        <span>API Integration</span>
+                        <span>Artificial Intelligence</span>
+                    </p>
+
+                    <h3>
+                        Building, integrating and
+                        <span>solving problems.</span>
+                    </h3>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             EXPERIENCE
+        ====================================== -->
+
+        <section class="section experience-section" id="experience">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <p class="eyebrow">05 / EXPÉRIENCE</p>
+
+                    <h2>
+                        Mon expérience
+                        <span>professionnelle.</span>
+                    </h2>
+
+                    <p>
+                        Mise en pratique de mes connaissances
+                        dans un environnement professionnel.
+                    </p>
+
+                </div>
+
+
+                <div class="timeline">
+
+                    <!-- NOUVELLE EXPÉRIENCE : ARATO -->
+                    <div class="timeline-item">
+
+                        <div class="timeline-marker"></div>
+
+                        <div class="timeline-content">
+
+                            <span class="timeline-date">
+                                STAGE DE FIN D'ÉTUDES
+                            </span>
+
+                            <h3>ARATO Fianarantsoa</h3>
+
+                            <p>
+                                Stage effectué au sein d'une Entreprise de Services du Numérique (ESN) 
+                                valorisant l'innovation numérique à Fianarantsoa.
+                            </p>
+
+                            <p style="margin-top: 10px;">
+                                Développement d'une <strong>plateforme de suivi et de dématérialisation 
+                                des processus de passation de marchés publics</strong>. Ce projet a été 
+                                soutenu comme mémoire de fin d'études pour l'obtention de ma Licence 
+                                professionnelle en Informatique à l'ENI.
+                            </p>
+
+                            <span class="timeline-description">
+                                Entreprise : <a href="https://arato.mg" target="_blank" rel="noopener noreferrer" style="color: var(--primary); text-decoration: underline;">arato.mg</a>
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <!-- ANCIENNE EXPÉRIENCE : PAAEP / JIRAMA -->
+                    <div class="timeline-item">
+
+                        <div class="timeline-marker"></div>
+
+                        <div class="timeline-content">
+
+                            <span class="timeline-date">
+                                STAGE PROFESSIONNEL
+                            </span>
+
+                            <h3>PAAEP / JIRAMA</h3>
+
+                            <p>
+                                Participation à des activités liées
+                                à la gestion des données parcellaires,
+                                à la cartographie et aux outils
+                                de collecte et de gestion des plaintes.
+                            </p>
+
+                            <span class="timeline-description">
+                                Outils : KoboToolbox et QGIS.
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             EDUCATION
+        ====================================== -->
+
+        <section class="section education-section" id="education">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <p class="eyebrow">06 / FORMATION</p>
+
+                    <h2>
+                        Mon parcours
+                        <span>académique.</span>
+                    </h2>
+
+                    <p>
+                        Mon évolution dans le domaine
+                        de l'informatique.
+                    </p>
+
+                </div>
+
+
+                <div class="timeline">
+
+                    <div class="timeline-item">
+
+                        <div class="timeline-marker"></div>
+
+                        <div class="timeline-content">
+
+                            <span class="timeline-date">
+                                DIPLÔME OBTENU
+                            </span>
+
+                            <h3>Licence professionnelle en Informatique</h3>
+
+                            <p>
+                                École Nationale d'Informatique (ENI)
+                            </p>
+
+                            <span class="timeline-description">
+                                Parcours Ingénierie Logicielle et Base de Données.
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="timeline-item">
+
+                        <div class="timeline-marker"></div>
+
+                        <div class="timeline-content">
+
+                            <span class="timeline-date">
+                                2024 – 2025
+                            </span>
+
+                            <h3>Licence 2 Informatique</h3>
+
+                            <p>
+                                École Nationale d'Informatique (ENI)
+                            </p>
+
+                            <span class="timeline-description">
+                                Génie Logiciel et Base de Données.
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="timeline-item">
+
+                        <div class="timeline-marker"></div>
+
+                        <div class="timeline-content">
+
+                            <span class="timeline-date">2023</span>
+
+                            <h3>Baccalauréat</h3>
+
+                            <p>
+                                Diplôme de fin d'études secondaires.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="timeline-item">
+
+                        <div class="timeline-marker"></div>
+
+                        <div class="timeline-content">
+
+                            <span class="timeline-date">CERTIFICATION</span>
+
+                            <h3>DELF B2</h3>
+
+                            <p>
+                                Diplôme d'études en langue française.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             CONTACT
+        ====================================== -->
+
+        <section class="section contact-section" id="contact">
+
+            <div class="container">
+
+                <div class="contact-box">
+
+                    <p class="eyebrow">07 / CONTACT</p>
+
+                    <h2>
+                        Construisons quelque chose
+                        <span>ensemble.</span>
+                    </h2>
+
+                    <p>
+                        Vous avez un projet, une opportunité
+                        professionnelle ou une idée à développer ?
+                        Je serais ravi d'échanger avec vous.
+                    </p>
+
+                    <a
+                        href="mailto:andrimirisoamihaja@gmail.com"
+                        class="btn btn-light magnetic">
+
+                        Me contacter par email ↗
+
+                    </a>
+
+
+                    <div class="contact-socials">
+
+                        <a
+                            href="https://github.com/andrimirarisoamihaja-beep/"
+                            target="_blank"
+                            rel="noopener noreferrer">
+
+                            GitHub ↗
+
+                        </a>
+
+                        <a
+                            href="https://www.linkedin.com/in/andrimirarisoa-mihaja-christian/"
+                            target="_blank"
+                            rel="noopener noreferrer">
+
+                            LinkedIn ↗
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =====================================
+         FOOTER
+    ====================================== -->
+
+    <footer class="footer">
+
+        <div class="container footer-content">
+
+            <a href="#home" class="logo">
+                MC<span>.</span>
+            </a>
+
+            <p>
+                © <span id="current-year"></span>
+                Mihaja Christian. Tous droits réservés.
+            </p>
+
+            <a href="#home" class="back-top">
+                Retour en haut ↑
+            </a>
+
+        </div>
+
+    </footer>
+
+
+    <!-- Anime.js pour l'effet lettre par lettre -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/2.0.2/anime.min.js"></script>
+
+    <!-- JAVASCRIPT -->
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>

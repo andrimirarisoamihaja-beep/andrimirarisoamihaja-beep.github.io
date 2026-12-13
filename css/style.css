@@ -23,9 +23,7 @@
     --container: 1110px;
     --radius: 18px;
 
-    --shadow:
-        0 15px 45px rgba(15, 23, 42, 0.07);
-
+    --shadow: 0 15px 45px rgba(15, 23, 42, 0.07);
     --transition: 0.3s ease;
 }
 
@@ -48,8 +46,7 @@ html.dark {
 
     --success: #34d399;
 
-    --shadow:
-        0 15px 45px rgba(0, 0, 0, 0.4);
+    --shadow: 0 15px 45px rgba(0, 0, 0, 0.4);
 }
 
 * {
@@ -112,10 +109,7 @@ ul {
    02. TYPOGRAPHY
 ========================================= */
 
-h1,
-h2,
-h3,
-h4 {
+h1, h2, h3, h4 {
     font-family: var(--font-heading);
     color: var(--dark);
     line-height: 1.2;
@@ -126,8 +120,7 @@ h2 {
     letter-spacing: -1.5px;
 }
 
-h2 span,
-h1 span {
+h2 span, h1 span {
     color: var(--primary);
 }
 
@@ -213,12 +206,10 @@ html.dark .header {
     position: relative;
 }
 
-.nav-link:hover,
-.nav-link.active {
+.nav-link:hover, .nav-link.active {
     color: var(--primary);
 }
 
-/* Petite barre sous le lien actif (micro-interaction) */
 .nav-link::after {
     content: "";
     position: absolute;
@@ -230,8 +221,7 @@ html.dark .header {
     transition: width 0.25s ease;
 }
 
-.nav-link:hover::after,
-.nav-link.active::after {
+.nav-link:hover::after, .nav-link.active::after {
     width: 100%;
 }
 
@@ -252,7 +242,6 @@ html.dark .header {
     transform: translateY(-2px);
 }
 
-/* Actions droite navbar : thème + burger */
 .nav-actions {
     display: flex;
     align-items: center;
@@ -260,7 +249,6 @@ html.dark .header {
     order: 3;
 }
 
-/* Bouton thème */
 .theme-toggle {
     width: 42px;
     height: 42px;
@@ -358,8 +346,7 @@ html.dark .theme-toggle .icon-moon {
     pointer-events: none;
 }
 
-.cursor-dot,
-.cursor-ring {
+.cursor-dot, .cursor-ring {
     position: fixed;
     top: 0;
     left: 0;
@@ -381,8 +368,7 @@ html.dark .theme-toggle .icon-moon {
     width: 34px;
     height: 34px;
     border: 1.5px solid var(--primary);
-    transition: width 0.25s ease, height 0.25s ease,
-        border-color 0.25s ease, opacity 0.2s ease;
+    transition: width 0.25s ease, height 0.25s ease, border-color 0.25s ease, opacity 0.2s ease;
 }
 
 .cursor-ring.cursor-hover {
@@ -392,12 +378,8 @@ html.dark .theme-toggle .icon-moon {
     background: rgba(40, 100, 237, 0.08);
 }
 
-/* Masquer le curseur natif sur desktop */
-@media (pointer: fine) {
-    html,
-    body,
-    a,
-    button {
+@media (pointer: fine) and (min-width: 769px) {
+    html, body, a, button {
         cursor: none;
     }
 }
@@ -416,8 +398,7 @@ html.dark .theme-toggle .icon-moon {
     border-radius: 9px;
     font-size: 0.92rem;
     font-weight: 700;
-    transition: transform 0.2s ease, background 0.3s ease,
-        border-color 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
+    transition: transform 0.2s ease, background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
     cursor: pointer;
     will-change: transform;
 }
@@ -462,22 +443,17 @@ html.dark .btn-primary {
 
 
 /* =========================================
-   06. HERO SECTION
+   06. HERO SECTION & LAYOUT CORRECTION
 ========================================= */
 
 .hero {
     min-height: 780px;
     position: relative;
     display: flex;
-    align-items: center;
-    padding: 80px 0 110px;
-    background:
-        radial-gradient(
-            circle at 85% 25%,
-            var(--primary-light) 0,
-            transparent 35%
-        ),
-        var(--white);
+    flex-direction: column; 
+    justify-content: center;
+    padding: 100px 0 80px; 
+    background: radial-gradient(circle at 85% 25%, var(--primary-light) 0, transparent 35%), var(--white);
     transition: background 0.3s ease;
 }
 
@@ -486,6 +462,8 @@ html.dark .btn-primary {
     grid-template-columns: 1.1fr 0.9fr;
     align-items: center;
     gap: 70px;
+    width: min(90%, var(--container));
+    margin: 0 auto 40px auto; 
 }
 
 .availability {
@@ -527,10 +505,6 @@ html.dark .availability {
     letter-spacing: -5px;
     margin-bottom: 35px;
 }
-
-/* =========================================
-   ANIME.JS SUBTITLE (.ml11)
-========================================= */
 
 .ml11 {
     font-weight: 700;
@@ -619,8 +593,7 @@ html.dark .availability {
     border-radius: 22px;
     transform: rotate(2deg);
     box-shadow: 0 25px 65px rgba(15, 23, 42, 0.09);
-    transition: transform 0.4s ease, box-shadow 0.4s ease,
-        background 0.3s ease, border-color 0.3s ease;
+    transition: transform 0.4s ease, box-shadow 0.4s ease, background 0.3s ease, border-color 0.3s ease;
     transform-style: preserve-3d;
     will-change: transform;
 }
@@ -706,86 +679,6 @@ html.dark .profile-image {
 .tag-two {
     right: -35px;
     bottom: 115px;
-}
-
-.scroll-indicator {
-    position: absolute;
-    bottom: 25px;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font-size: 0.78rem;
-}
-
-.scroll-indicator span {
-    width: 8px;
-    height: 8px;
-    background: var(--primary);
-    border-radius: 50%;
-    animation: bounce 1.6s infinite;
-}
-
-@keyframes bounce {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-6px); }
-}
-
-
-/* =========================================
-   TECH MARQUEE (micro-interaction)
-========================================= */
-
-.tech-marquee {
-    position: absolute;
-    bottom: 80px;
-    left: 0;
-    width: 100%;
-    overflow: hidden;
-    padding: 18px 0;
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-    mask-image: linear-gradient(
-        90deg,
-        transparent,
-        #000 10%,
-        #000 90%,
-        transparent
-    );
-    -webkit-mask-image: linear-gradient(
-        90deg,
-        transparent,
-        #000 10%,
-        #000 90%,
-        transparent
-    );
-}
-
-.tech-marquee-track {
-    display: flex;
-    gap: 32px;
-    width: max-content;
-    animation: marquee 35s linear infinite;
-    white-space: nowrap;
-}
-
-.tech-marquee-track span {
-    font-family: var(--font-heading);
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: var(--muted);
-    letter-spacing: 0.5px;
-}
-
-.tech-marquee-track span:nth-child(even) {
-    color: var(--primary);
-    opacity: 0.6;
-}
-
-@keyframes marquee {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
 }
 
 
@@ -878,16 +771,11 @@ html.dark .profile-image {
     overflow: hidden;
 }
 
-/* Effet glow au hover (micro-interaction) */
 .skill-card::before {
     content: "";
     position: absolute;
     inset: 0;
-    background: radial-gradient(
-        400px circle at var(--mx, 50%) var(--my, 50%),
-        rgba(40, 100, 237, 0.08),
-        transparent 40%
-    );
+    background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 50%), rgba(40, 100, 237, 0.08), transparent 40%);
     opacity: 0;
     transition: opacity 0.3s ease;
     pointer-events: none;
@@ -934,8 +822,7 @@ html.dark .profile-image {
     margin-top: 18px;
 }
 
-.tags span,
-.hackathon-stack span {
+.tags span, .hackathon-stack span {
     display: inline-block;
     background: var(--primary-light);
     color: var(--primary);
@@ -1005,14 +892,12 @@ html.dark .featured-project-number {
     margin-bottom: 14px;
 }
 
-.featured-project h3,
-.project-card h3 {
+.featured-project h3, .project-card h3 {
     font-size: 1.35rem;
     margin-bottom: 14px;
 }
 
-.featured-project-content > p,
-.project-content > p:not(.project-category) {
+.featured-project-content > p, .project-content > p:not(.project-category) {
     font-size: 0.92rem;
     line-height: 1.8;
 }
@@ -1145,13 +1030,7 @@ html.dark .preview-symbol {
 ========================================= */
 
 .hackathons-section {
-    background:
-        radial-gradient(
-            circle at 90% 10%,
-            var(--primary-light) 0,
-            transparent 30%
-        ),
-        var(--background);
+    background: radial-gradient(circle at 90% 10%, var(--primary-light) 0, transparent 30%), var(--background);
 }
 
 .hackathons-intro {
@@ -1487,26 +1366,14 @@ html.dark .hackathon-index span:first-child {
 
 .contact-box {
     padding: 75px 45px;
-    background:
-        radial-gradient(
-            circle at 90% 0,
-            rgba(255, 255, 255, 0.14),
-            transparent 35%
-        ),
-        #1d55d8;
+    background: radial-gradient(circle at 90% 0, rgba(255, 255, 255, 0.14), transparent 35%), #1d55d8;
     border-radius: 25px;
     text-align: center;
     transition: var(--transition);
 }
 
 html.dark .contact-box {
-    background:
-        radial-gradient(
-            circle at 90% 0,
-            rgba(79, 139, 255, 0.2),
-            transparent 40%
-        ),
-        #143a9e;
+    background: radial-gradient(circle at 90% 0, rgba(79, 139, 255, 0.2), transparent 40%), #143a9e;
 }
 
 .contact-box .eyebrow {
@@ -1599,15 +1466,13 @@ html.dark .btn-light {
 
 
 /* =========================================
-   15. SCROLL ANIMATIONS
+   15. SCROLL ANIMATIONS & TECH MARQUEE
 ========================================= */
 
 .js-reveal {
     opacity: 0;
     transform: translateY(30px);
-    transition:
-        opacity 0.7s ease,
-        transform 0.7s ease;
+    transition: opacity 0.7s ease, transform 0.7s ease;
 }
 
 .js-reveal.visible {
@@ -1615,10 +1480,74 @@ html.dark .btn-light {
     transform: translateY(0);
 }
 
+/* --- TECH MARQUEE --- */
+.tech-marquee {
+    position: relative;
+    width: 100%;
+    padding: 18px 0;
+    margin-top: 20px; 
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+
+.tech-marquee-track {
+    display: flex;
+    gap: 32px;
+    width: max-content;
+    animation: marquee 35s linear infinite;
+    white-space: nowrap;
+}
+
+.tech-marquee-track span {
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+}
+
+.tech-marquee-track span:nth-child(even) {
+    color: var(--primary);
+    opacity: 0.6;
+}
+
+@keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+/* --- SCROLL INDICATOR --- */
+.scroll-indicator {
+    position: relative;
+    margin-top: 30px;
+    left: auto;
+    transform: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.78rem;
+}
+
+.scroll-indicator span {
+    width: 8px;
+    height: 8px;
+    background: var(--primary);
+    border-radius: 50%;
+    animation: bounce 1.6s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+
+
 @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
+    *, *::before, *::after {
         scroll-behavior: auto !important;
         animation-duration: 0.01ms !important;
         transition-duration: 0.01ms !important;
@@ -1633,8 +1562,7 @@ html.dark .btn-light {
         opacity: 1 !important;
     }
 
-    .cursor-dot,
-    .cursor-ring {
+    .cursor-dot, .cursor-ring {
         display: none;
     }
 }
@@ -1645,38 +1573,14 @@ html.dark .btn-light {
 ========================================= */
 
 @media (max-width: 1000px) {
-
-    .nav-links {
-        gap: 17px;
-    }
-
-    .nav-link {
-        font-size: 0.78rem;
-    }
-
-    .hero-grid {
-        gap: 40px;
-    }
-
-    .hero h1 {
-        font-size: 5rem;
-    }
-
-    .skills-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .projects-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .tag-one {
-        left: -35px;
-    }
-
-    .tag-two {
-        right: -15px;
-    }
+    .nav-links { gap: 17px; }
+    .nav-link { font-size: 0.78rem; }
+    .hero-grid { gap: 40px; }
+    .hero h1 { font-size: 5rem; }
+    .skills-grid { grid-template-columns: repeat(2, 1fr); }
+    .projects-grid { grid-template-columns: repeat(2, 1fr); }
+    .tag-one { left: -35px; }
+    .tag-two { right: -15px; }
 }
 
 
@@ -1716,7 +1620,6 @@ html.dark .btn-light {
         align-items: stretch;
         gap: 25px;
         overflow-y: auto;
-
         transform: translateX(100%);
         visibility: hidden;
         transition: transform 0.35s ease, visibility 0.35s ease;
@@ -1738,12 +1641,12 @@ html.dark .btn-light {
 
     .hero {
         min-height: auto;
-        padding: 55px 0 95px;
+        padding: 60px 0 40px;
     }
 
     .hero-grid {
-        grid-template-columns: 1fr;
-        gap: 65px;
+        width: 90%;
+        gap: 45px;
     }
 
     .hero h1 {
@@ -1771,16 +1674,6 @@ html.dark .btn-light {
     .tag-two {
         right: -10px;
         bottom: 100px;
-    }
-
-    .scroll-indicator {
-        display: none;
-    }
-
-    .tech-marquee {
-        position: relative;
-        bottom: auto;
-        margin-top: 60px;
     }
 
     .about-grid {
@@ -1830,14 +1723,12 @@ html.dark .btn-light {
         text-align: center;
     }
 
-    /* Désactiver curseur custom sur mobile */
-    .cursor-dot,
-    .cursor-ring {
+    .cursor-dot, .cursor-ring {
         display: none;
     }
 
-    @media (pointer: fine) {
-        html, body, a, button { cursor: auto; }
+    .scroll-indicator {
+        display: none;
     }
 }
 
@@ -1893,8 +1784,7 @@ html.dark .btn-light {
         right: -5px;
     }
 
-    .skills-grid,
-    .projects-grid {
+    .skills-grid, .projects-grid {
         grid-template-columns: 1fr;
     }
 
